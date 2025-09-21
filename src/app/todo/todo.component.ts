@@ -43,7 +43,7 @@ export class TodoComponent {
     this.updateTaskId = todo.id;
     this.updateTaskText = todo.task;
   }
-
+  
   cancelUpdate() {
     this.updateTaskId = null;
     this.updateTaskText = '';
