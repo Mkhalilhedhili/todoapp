@@ -1,0 +1,27 @@
+<h1>Liste des Tâches à faire :</h1>
+
+<div>
+  <input [(ngModel)]="newTask" placeholder="Nouvelle tâche" />
+  <button (click)="addTask()">Ajouter</button>
+</div>
+
+<ul>
+  @for (todo of todos; track todo.id) { 
+    @if (todo.state !== 'complete') {
+      <li>
+        {{ todo.task }}
+        <button (click)="supprimeTask(todo.id)">Supprimer</button>
+        <button (click)="startUpdate(todo)">Modifier</button>
+      </li>
+    } 
+  }
+</ul>
+
+<!-- Update section -->
+@if (updateTaskId !== null) {
+  <div>
+    <input [(ngModel)]="updateTaskText" placeholder="Modifier la tâche" />
+    <button (click)="updateTask()">Mettre à jour</button>
+    <button (click)="cancelUpdate()">Annuler</button>
+  </div>
+}
